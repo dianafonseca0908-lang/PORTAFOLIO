@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6edde">
 <meta property="og:title" content="Hacienda Namay · Portafolio de trabajo de grado">
 <meta property="og:description" content="Diana Marcela Fonseca Moreno · Universidad de Pamplona · Arquitectura">
-<meta property="og:image" content="img/m/01.webp">
+<meta property="og:image" content="img/t/03.webp">
 <link rel="icon" href="img/t/01.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,25 @@ header{display:flex;align-items:center;gap:10px;padding:10px clamp(10px,2vw,22px
 .lamina .marco{position:relative;aspect-ratio:1417/992;width:min(100%, calc((100vh - 150px) * 1.4287));width:min(100cqw, 100cqh * 1.4287);
   box-shadow:0 10px 40px rgba(74,42,34,.22),0 1px 3px rgba(74,42,34,.2);background:var(--papel);transform-origin:0 0;border-radius:2px}
 .lamina img{width:100%;height:100%;display:block;object-fit:contain;-webkit-user-drag:none;pointer-events:none}
+.lamina .marco{background:var(--papel) center/cover no-repeat;container-type:inline-size}
+.lamina .marco>img:first-child{opacity:0;transition:opacity .45s}
+.lamina .marco>img.lista{opacity:1}
 .lamina .alta{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+/* índice clicable sobre la portada de cada capítulo */
+.indice{position:absolute;right:5%;top:8%;width:43%;color:var(--papel);font-size:max(7.5px,1.6cqw);z-index:2}
+.indice h3{font-family:var(--titulo);font-weight:400;font-size:.8em;letter-spacing:.35em;opacity:.85;margin-bottom:.8em;padding-left:.2em}
+.indice ol{list-style:none;border-top:1px solid rgba(255,240,228,.45)}
+.indice button{width:100%;display:flex;justify-content:space-between;gap:1em;padding:.45em .2em;border-bottom:1px solid rgba(255,240,228,.28);text-align:left;color:var(--papel);
+  font-family:var(--cond);font-size:1em;line-height:1.2;opacity:0;transform:translateX(24px);animation:entraIdx .6s cubic-bezier(.16,1,.3,1) forwards;transition:padding .3s,background .3s}
+.indice button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.indice button em{font-style:normal;font-family:var(--titulo);font-size:.7em;opacity:.8;align-self:center}
+.indice button:hover,.indice button:focus-visible{padding-left:.9em;background:rgba(255,240,228,.14)}
+@keyframes entraIdx{to{opacity:1;transform:none}}
+#lupa{position:fixed;z-index:8;width:clamp(180px,17vw,280px);aspect-ratio:1;border-radius:50%;pointer-events:none;border:3px solid var(--papel);
+  box-shadow:0 10px 30px rgba(40,20,12,.35),0 0 0 1px rgba(74,42,34,.25);background-repeat:no-repeat;background-color:var(--papel);
+  opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1)}
+#lupa.ver{opacity:1;transform:none}
+@media (hover:none){ #bLupa,#lupa{display:none} }
 .lamina .alta.lista{opacity:1}
 .cargando::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--arena);border-top-color:var(--terracota);animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(1turn)}}
@@ -176,6 +194,7 @@ footer{padding:6px clamp(10px,2vw,22px) 10px}
     <div id="capNombre" aria-live="polite"></div>
     <div class="herr">
       <a class="ic r360" href="https://dianafonseca0908-lang.github.io/360-HABITACION/" target="_blank" rel="noopener" title="Recorrido 360°">360°</a>
+      <button class="ic on" id="bLupa" title="Lupa (L)" aria-label="Lupa"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
       <button class="ic" id="bZoom" title="Acercar (doble toque)" aria-label="Acercar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg></button>
       <button class="ic" id="bTodas" title="Ver todas las láminas (G)" aria-label="Ver todas las láminas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
       <button class="ic" id="bPantalla" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -198,6 +217,8 @@ footer{padding:6px clamp(10px,2vw,22px) 10px}
 </main>
 
 <!-- TODAS -->
+<div id="lupa"></div>
+
 <section id="todas" aria-label="Todas las láminas" aria-hidden="true">
   <button class="ic on" id="cerrarTodas" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="rejillas"></div>
@@ -215,6 +236,15 @@ const CAPS = [
   {n:"06", t:"Render",                  c:"Render",    ini:49, fin:55, portada:52},
   {n:"07", t:"Viabilidad y presupuesto",c:"Viabilidad",ini:56, fin:60, portada:57},
 ];
+const SECS = {
+  7:["01","Análisis",[["Localización",8],["Clima y bioclimática",9],["Recorrido solar estado actual",10],["Estado actual de la habitación tipo C",11],["Planta estado actual",12],["Corte de habitación y materiales",13],["Corte de baño y materiales",14],["Problemática",15]]],
+  16:["02","Proceso de diseño",[["Concepto",17],["Identidad y filosofía del diseño",18],["Criterios de diseño",19],["Propuestas de zonificación",20],["Moodboard habitación",23],["Moodboard baño",24]]],
+  25:["03","Proyecto",[["Planta arquitectónica",26],["Secciones A-A y B-B",27],["Secciones C-C y D-D",28],["Axonometría habitación",29],["Axonometría baño",30],["Estrategias de confort",31],["Plano eléctrico e iluminación",32],["Recorrido solar propuesto",33]]],
+  34:["04","Mobiliario",[["Detalle camarote",35],["Ensambles camarote",37],["Detalle clóset",38],["Detalle mueble TV",40],["Detalle armario-escritorio",41],["Ensamble armario-escritorio",42],["Detalle silla",43],["Detalle mueble lavamanos",44]]],
+  45:["05","Detalles constructivos",[["Detalle constructivo celosía",46],["Detalle encuentro ventana-persiana",47],["Detalle encuentro piso-zócalo",48]]],
+  49:["06","Render",[["Render 01",50],["Render 02",51],["Render 03",52],["Render 04",53],["Render 05",54],["Render 06",55]]],
+  56:["07","Viabilidad y presupuesto",[["Viabilidad y presupuesto",57],["Cómo se ejecuta",58],["Bibliografía",59],["Recorrido virtual 360°",60]]],
+};
 const URL360 = "https://dianafonseca0908-lang.github.io/360-HABITACION/";
 const pad = n => String(n).padStart(2,"0");
 const src = (tam,n) => `img/${tam}/${pad(n)}.webp`;
@@ -250,14 +280,22 @@ $("#rejillas").innerHTML = CAPS.map(c=>{
 /* ---------- visor ---------- */
 const esc = $("#escenario");
 let actual = 1, capa = null, zoom = {s:1,x:0,y:0};
-const grande = () => (innerWidth*devicePixelRatio) > 2000;   // pantallas grandes cargan alta directamente
+
 
 function crearLamina(n){
   const el = document.createElement("div");
   el.className = "lamina";
-  el.innerHTML = `<div class="caja"><div class="marco cargando"><img alt="Lámina ${n} del portafolio" src="${src(grande()?"l":"m",n)}" decoding="async"></div></div>`;
+  el.innerHTML = `<div class="caja"><div class="marco cargando" style="background-image:url(${src("t",n)})"><img alt="Lámina ${n} del portafolio" decoding="async"></div></div>`;
   const img = el.querySelector("img");
-  img.onload = () => img.parentNode.classList.remove("cargando");
+  img.onload = () => { img.classList.add("lista"); img.parentNode.classList.remove("cargando"); };
+  img.src = src("h",n);
+  if (SECS[n]){
+    const [num,tit,lista] = SECS[n], d = document.createElement("nav");
+    d.className = "indice"; d.setAttribute("aria-label","Secciones de "+tit);
+    d.innerHTML = `<h3>¿QUÉ QUIERES VER?</h3><ol>${lista.map(([t,p],i)=>`<li><button data-ir="${p}" style="animation-delay:${.25+i*.06}s"><span>${t}</span><em>${pad(p)}</em></button></li>`).join("")}</ol>`;
+    d.addEventListener("pointerdown",e=>e.stopPropagation());
+    el.querySelector(".marco").appendChild(d);
+  }
   if (n === TOTAL){   // código QR de la última lámina → recorrido 360
     const a = document.createElement("a");
     a.className="enlace360"; a.href=URL360; a.target="_blank"; a.rel="noopener"; a.title="Abrir el recorrido 360°";
@@ -267,7 +305,7 @@ function crearLamina(n){
   }
   return el;
 }
-function precargar(n){ if(n>=1&&n<=TOTAL){ const i=new Image(); i.src=src(grande()?"l":"m",n);} }
+function precargar(n){ if(n>=1&&n<=TOTAL){ const i=new Image(); i.src=src("h",n);} }
 
 function ir(n, dir){
   n = Math.max(1,Math.min(TOTAL,n));
@@ -284,7 +322,7 @@ function ir(n, dir){
     }));
     setTimeout(()=>vieja.remove(),600);
   } else esc.appendChild(nueva);
-  capa = nueva; actual = n; zoom = {s:1,x:0,y:0};
+  capa = nueva; actual = n; zoom = {s:1,x:0,y:0}; ocultarLupa();
   $("#bZoom").classList.remove("on");
   actualizarUI();
   precargar(n+1); precargar(n-1);
@@ -310,7 +348,7 @@ function aplicarZoom(anim){
   m.style.transform = zoom.s===1 ? "" : `translate(${zoom.x}px,${zoom.y}px) scale(${zoom.s})`;
   $("#bZoom").classList.toggle("on", zoom.s>1);
   if (zoom.s>1 && !m.querySelector(".alta")){        // carga la versión en alta al acercar
-    const a = new Image(); a.className="alta"; a.alt=""; a.src=src("l",actual);
+    const a = new Image(); a.className="alta"; a.alt=""; a.src=src("x",actual);
     a.onload = ()=>a.classList.add("lista"); m.appendChild(a);
   }
 }
@@ -339,7 +377,7 @@ let tAviso; function aviso(t){ const z=$("#zoomTip"); z.textContent=t; z.classLi
 const ptrs = new Map(); let ini=null, pinch=null, ultimoTap=0, movio=false;
 esc.addEventListener("pointerdown", e=>{
   if (e.target.closest(".flecha,#girar")) return;
-  esc.setPointerCapture(e.pointerId);
+  esc.setPointerCapture(e.pointerId); ocultarLupa();
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   movio=false;
   if (ptrs.size===1) ini = {x:e.clientX,y:e.clientY,zx:zoom.x,zy:zoom.y,t:Date.now()};
@@ -348,8 +386,24 @@ esc.addEventListener("pointerdown", e=>{
     pinch = {d:Math.hypot(a.x-b.x,a.y-b.y), s:zoom.s, c:puntoMarco((a.x+b.x)/2,(a.y+b.y)/2)};
   }
 });
+let lupaOn = !matchMedia("(hover:none)").matches; const lupa = $("#lupa");
+function ocultarLupa(){ lupa.classList.remove("ver"); }
+function moverLupa(e){
+  const m = capa && capa.querySelector(".marco");
+  if (!lupaOn || !m || zoom.s>1 || e.pointerType!=="mouse" || ini || SECS[actual]) return ocultarLupa();
+  const r = m.getBoundingClientRect();
+  if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return ocultarLupa();
+  const L = lupa.offsetWidth, k = 3.2, fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+  if (lupa.dataset.n != actual){ lupa.dataset.n = actual; lupa.style.backgroundImage = `url(${src("x",actual)}),url(${src("h",actual)})`; }
+  lupa.style.backgroundSize = `${r.width*k}px ${r.height*k}px`;
+  lupa.style.backgroundPosition = `${-(fx*r.width*k-L/2)}px ${-(fy*r.height*k-L/2)}px`;
+  lupa.style.left = (e.clientX-L/2)+"px"; lupa.style.top = (e.clientY-L/2)+"px";
+  lupa.classList.add("ver");
+}
+function alternarLupa(){ lupaOn=!lupaOn; $("#bLupa").classList.toggle("on",lupaOn); if(!lupaOn) ocultarLupa(); aviso(lupaOn?"Lupa activada: pasa el ratón por la lámina":"Lupa desactivada"); }
+esc.addEventListener("pointerleave", ocultarLupa);
 esc.addEventListener("pointermove", e=>{
-  if (!ptrs.has(e.pointerId)) return;
+  if (!ptrs.has(e.pointerId)){ moverLupa(e); return; }
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if (pinch && ptrs.size>=2){
     const [a,b]=[...ptrs.values()], d=Math.hypot(a.x-b.x,a.y-b.y);
@@ -397,7 +451,8 @@ document.addEventListener("click", e=>{
 });
 $("#ant").onclick = ()=>ir(actual-1);
 $("#sig").onclick = ()=>ir(actual+1);
-$("#bZoom").onclick = ()=>alternarZoom();
+$("#bZoom").onclick = ()=>{ ocultarLupa(); alternarZoom(); };
+$("#bLupa").onclick = alternarLupa;
 $("#bTodas").onclick = ()=>{ $("#todas").classList.add("abierto"); $("#todas").setAttribute("aria-hidden","false");
   const a=document.querySelector(".rejilla button.act"); a&&a.scrollIntoView({block:"center"}); };
 function cerrarTodas(){ $("#todas").classList.remove("abierto"); $("#todas").setAttribute("aria-hidden","true"); }
@@ -428,6 +483,7 @@ document.addEventListener("keydown", e=>{
   else if (k==="g"||k==="G") $("#bTodas").click();
   else if (k==="f"||k==="F") $("#bPantalla").click();
   else if (k==="z"||k==="Z"||k==="+") alternarZoom();
+  else if (k==="l"||k==="L") alternarLupa();
   else if (k==="Escape"){ if(zoom.s>1){ zoom={s:1,x:0,y:0}; aplicarZoom(true);} }
 });
 
