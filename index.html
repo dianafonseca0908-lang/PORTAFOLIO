@@ -488,9 +488,10 @@ document.addEventListener("keydown", e=>{
 });
 
 /* entrada directa con #número */
-const h = parseInt(location.hash.slice(1));
+const recarga = (performance.getEntriesByType("navigation")[0]||{}).type === "reload";
+if (recarga) history.replaceState(null,"",location.pathname);   // al recargar siempre vuelve a la portada
+const h = recarga ? NaN : parseInt(location.hash.slice(1));
 if (h>=1 && h<=TOTAL){ actual=h; entrar(); }
-else if (sessionStorage.getItem("dentro")) entrar();
 </script>
 </body>
 </html>
