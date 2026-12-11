@@ -202,7 +202,7 @@ footer{padding:6px clamp(10px,2vw,22px) 10px}
     <button class="marca" id="aPortada" title="Volver a la portada">Hacienda Namay<small>Diana Fonseca</small></button>
     <div id="capNombre" aria-live="polite"></div>
     <div class="herr">
-      <a class="ic" id="bPdf" href="Portafolio_Hacienda_Namay_Diana_Fonseca.pdf" download title="Descargar el portafolio en PDF (62 MB)" aria-label="Descargar PDF"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a>
+      <a class="ic" id="bPdf" href="Portafolio_Hacienda_Namay_Diana_Fonseca.pdf" download title="Descargar el portafolio en PDF (71 MB)" aria-label="Descargar PDF"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a>
       <a class="ic r360" href="https://dianafonseca0908-lang.github.io/360-HABITACION/" target="_blank" rel="noopener" title="Recorrido 360°">360°</a>
       <button class="ic on" id="bLupa" title="Lupa (L)" aria-label="Lupa"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
       <button class="ic" id="bZoom" title="Acercar (doble toque)" aria-label="Acercar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg></button>
@@ -235,25 +235,25 @@ footer{padding:6px clamp(10px,2vw,22px) 10px}
 </section>
 
 <script>
-const TOTAL = 60;
+const TOTAL = 62;
 const CAPS = [
   {n:"00", t:"Arraigamiento",           c:"Intro",     ini:1,  fin:6,  portada:4},
   {n:"01", t:"Análisis",                c:"Análisis",  ini:7,  fin:15, portada:7},
-  {n:"02", t:"Proceso de diseño",       c:"Proceso",   ini:16, fin:24, portada:16},
-  {n:"03", t:"Proyecto",                c:"Proyecto",  ini:25, fin:33, portada:25},
-  {n:"04", t:"Mobiliario",              c:"Mobiliario",    ini:34, fin:44, portada:34},
-  {n:"05", t:"Detalles constructivos",  c:"Detalles",  ini:45, fin:48, portada:45},
-  {n:"06", t:"Render",                  c:"Render",    ini:49, fin:55, portada:52},
-  {n:"07", t:"Viabilidad y presupuesto",c:"Viabilidad",ini:56, fin:60, portada:57},
+  {n:"02", t:"Proceso de diseño",       c:"Proceso",   ini:16, fin:26, portada:16},
+  {n:"03", t:"Proyecto",                c:"Proyecto",  ini:27, fin:35, portada:27},
+  {n:"04", t:"Mobiliario",              c:"Mobiliario",    ini:36, fin:46, portada:36},
+  {n:"05", t:"Detalles constructivos",  c:"Detalles",  ini:47, fin:50, portada:47},
+  {n:"06", t:"Render",                  c:"Render",    ini:51, fin:57, portada:54},
+  {n:"07", t:"Viabilidad y presupuesto",c:"Viabilidad",ini:58, fin:62, portada:59},
 ];
 const SECS = {
   7:["01","Análisis",[["Localización",8],["Clima y bioclimática",9],["Recorrido solar estado actual",10],["Estado actual de la habitación tipo C",11],["Planta estado actual",12],["Corte de habitación y materiales",13],["Corte de baño y materiales",14],["Problemática",15]]],
-  16:["02","Proceso de diseño",[["Concepto",17],["Identidad y filosofía del diseño",18],["Criterios de diseño",19],["Propuestas de zonificación",20],["Moodboard habitación",23],["Moodboard baño",24]]],
-  25:["03","Proyecto",[["Planta arquitectónica",26],["Secciones A-A y B-B",27],["Secciones C-C y D-D",28],["Axonometría habitación",29],["Axonometría baño",30],["Estrategias de confort",31],["Plano eléctrico e iluminación",32],["Recorrido solar propuesto",33]]],
-  34:["04","Mobiliario",[["Detalle camarote",35],["Ensambles camarote",37],["Detalle clóset",38],["Detalle mueble TV",40],["Detalle armario-escritorio",41],["Ensamble armario-escritorio",42],["Detalle silla",43],["Detalle mueble lavamanos",44]]],
-  45:["05","Detalles constructivos",[["Detalle constructivo celosía",46],["Detalle encuentro ventana-persiana",47],["Detalle encuentro piso-zócalo",48]]],
-  49:["06","Render",[["Render 01",50],["Render 02",51],["Render 03",52],["Render 04",53],["Render 05",54],["Render 06",55]]],
-  56:["07","Viabilidad y presupuesto",[["Viabilidad y presupuesto",57],["Cómo se ejecuta",58],["Bibliografía",59],["Recorrido virtual 360°",60]]],
+  16:["02","Proceso de diseño",[["Concepto",17],["Identidad y filosofía del diseño",18],["Criterios de diseño",19],["Proceso iterativo",20],["Marco legal",21],["Propuestas de zonificación",22],["Moodboard habitación",25],["Moodboard baño",26]]],
+  27:["03","Proyecto",[["Planta arquitectónica",28],["Secciones A-A y B-B",29],["Secciones C-C y D-D",30],["Axonometría habitación",31],["Axonometría baño",32],["Estrategias de confort",33],["Plano eléctrico e iluminación",34],["Recorrido solar propuesto",35]]],
+  36:["04","Mobiliario",[["Detalle camarote",37],["Ensambles camarote",39],["Detalle clóset",40],["Detalle mueble TV",42],["Detalle armario-escritorio",43],["Ensamble armario-escritorio",44],["Detalle silla",45],["Detalle mueble lavamanos",46]]],
+  47:["05","Detalles constructivos",[["Detalle constructivo celosía",48],["Detalle encuentro ventana-persiana",49],["Detalle encuentro piso-zócalo",50]]],
+  51:["06","Render",[["Render 01",52],["Render 02",53],["Render 03",54],["Render 04",55],["Render 05",56],["Render 06",57]]],
+  58:["07","Viabilidad y presupuesto",[["Viabilidad y presupuesto",59],["Cómo se ejecuta",60],["Bibliografía",61],["Recorrido virtual 360°",62]]],
 };
 const URL360 = "https://dianafonseca0908-lang.github.io/360-HABITACION/";
 const pad = n => String(n).padStart(2,"0");
@@ -309,7 +309,7 @@ function crearLamina(n){
   if (n === TOTAL){   // código QR de la última lámina → recorrido 360
     const a = document.createElement("a");
     a.className="enlace360"; a.href=URL360; a.target="_blank"; a.rel="noopener"; a.title="Abrir el recorrido 360°";
-    Object.assign(a.style,{left:"35.4%",top:"20.8%",width:"29.3%",height:"41.9%"});
+    Object.assign(a.style,{left:"34.8%",top:"21.9%",width:"30.4%",height:"43.4%"});
     a.addEventListener("pointerdown",e=>e.stopPropagation());
     el.querySelector(".marco").appendChild(a);
   }
